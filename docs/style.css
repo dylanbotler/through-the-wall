@@ -48,5 +48,6 @@ button:focus-visible { outline: 3px solid #ffd98c; outline-offset: 2px; }
 button[aria-pressed=true] { background: #e9dfca; color: #1b1a22; }
 footer { margin-top: 14px; font-size: 15px; color: #aca3b4; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
 footer button { font-size: 15px; padding: 6px 12px; min-height: 40px; }
+#pause { min-width: 9.4em; }
 footer a { color: inherit; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

@@ -124,12 +124,11 @@ function* left(w) {
 
   if (m.cross) {
     w.say('Two knocks on the left wall. Knuckles.', 'left');
-    n = yield null; n = yield null;
+    let back = false; // a knock counts from the moment theirs lands
+    for (let j = 0; j < 2; j++) { n = yield null; back ||= n.has('knock'); }
     w.say(w.radio === 'low' ? "The radio's hardly on." : "The radio isn't on.", 'room');
-    for (let j = 0; j < 9; j++) {
-      n = yield null;
-      if (n.has('knock')) { w.knockedBack = true; yield null; break; }
-    }
+    for (let j = 0; j < 9 && !back; j++) { n = yield null; back = n.has('knock'); }
+    if (back) { w.knockedBack = true; yield null; }
     yield 'Slippers, going away.';
     yield 'A cup, picked up.';
     yield null;

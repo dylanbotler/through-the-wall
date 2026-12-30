@@ -117,14 +117,15 @@ function skip() {
 function beat() {
   clearTimeout(timer);
   if (state !== 'on' || paused) return;
+  // before the tick, so the night's last line gets its moment
+  if (ev.over) return finish();
+  if (ev.done) return sleep();
   const { heard, room } = ev.tick();
   if (ev.beat - hereAt > 8) $('#here').textContent = '';
   // a noise from the wall you're listening to is told once, by the wall
   for (const r of room) if (r.from !== wall || !heard[wall] || ev.radio === 'loud') here(r.text);
   if (ev.radio === 'loud') { if (!$('#heard').children.length) line('Nothing but radio.'); }
   else line(heard[wall]);
-  if (ev.over) return finish();
-  if (ev.done) return sleep();
   draw();
   timer = setTimeout(beat, BEAT);
 }
