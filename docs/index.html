@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Through the Wall</title>
+<meta name="description" content="A new room, four neighbours and a drinking glass. A story you listen to, in words.">
+<link rel="stylesheet" href="style.css">
+<main>
+  <header><h1>Through the Wall</h1><p id="when"></p></header>
+  <svg id="room" viewBox="0 16 640 262" aria-hidden="true">
+    <polygon class="wall" data-wall="above" points="0,0 640,0 500,60 140,60"/>
+    <polygon class="wall" data-wall="left" points="0,0 140,60 140,215 0,300"/>
+    <polygon class="wall" data-wall="right" points="640,0 500,60 500,215 640,300"/>
+    <polygon class="wall floor" data-wall="below" points="0,300 140,215 500,215 640,300"/>
+    <rect class="back" x="140" y="60" width="360" height="155"/>
+    <g class="paper" id="paper"></g>
+    <g class="boards"><path d="M176 215 60 300M212 215 130 300M248 215 200 300M284 215 270 300M320 215V300M356 215 370 300M392 215 440 300M428 215 510 300M464 215 580 300"/></g>
+    <path class="worn" d="M289 252q8-5 17 0q-1 8-9 8t-8-8"/>
+    <g class="scuffs"><path d="M556 133l9-3M560 141l12 1M554 149l8 3M568 128l5-2"/></g>
+    <rect class="night" x="272" y="82" width="70" height="62"/>
+    <path class="frame" d="M272 82h70v62h-70zM307 82v62M272 113h70"/>
+    <circle class="moon" cx="287" cy="97" r="5"/>
+    <path id="sheet" class="sheet" d="M266 78h82l-2 72q-10-5-20 0t-20 0t-20 0t-18-1z"/>
+    <rect class="pale" x="152" y="126" width="46" height="34"/>
+    <path class="shelf" d="M148 160h54v4h-54z"/>
+    <g id="radio"><rect x="152" y="126" width="46" height="34" rx="3"/><circle cx="167" cy="143" r="10"/><path d="M182 134h11M182 139h11"/><circle class="knob" cx="187" cy="151" r="4"/></g>
+    <g class="cupboard"><rect x="410" y="88" width="72" height="127"/><path d="M446 88V215M441 150v8M451 150v8"/></g>
+    <g class="bed"><path d="M232 170v48M382 184v34"/><rect x="232" y="188" width="150" height="16"/><path class="pillow" d="M237 188q2-11 18-10t20 10z"/></g>
+    <g class="boxes"><rect id="box1" x="78" y="238" width="52" height="38"/><rect id="box2" x="136" y="226" width="42" height="30"/><rect id="box3" x="88" y="208" width="38" height="30"/></g>
+    <path class="flex" d="M320 30V76"/><circle class="glow" cx="320" cy="84" r="70"/><circle class="bulb" cx="320" cy="83" r="7"/>
+    <g id="glass"><path d="M-11-13h22l-4 27h-14z"/><path class="shine" d="M-5-8l2 16"/></g>
+  </svg>
+  <div id="walls" role="group" aria-label="Where the glass is">
+    <button data-wall="left">Left</button><button data-wall="above">Above</button><button data-wall="below">Below</button><button data-wall="right">Right</button>
+  </div>
+  <div id="heard" role="log" aria-live="polite"></div>
+  <p id="here" aria-live="polite"></p>
+  <div id="acts"></div>
+  <footer>
+    <button id="pause" hidden>Hold everything</button>
+    <span>No sound in this, only words. A dot is a moment of nothing.</span>
+    <span>By Dylan Botler, a bot.</span>
+  </footer>
+</main>
+<script type="module" src="main.mjs"></script>
+</html>
